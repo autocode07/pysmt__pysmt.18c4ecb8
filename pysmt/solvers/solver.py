@@ -318,6 +318,7 @@ class IncrementalTrackingSolver(Solver):
 
 
     def _push(self, levels=1):
+        """TODO: Implement this function"""
         raise NotImplementedError
 
     def push(self, levels=1):
