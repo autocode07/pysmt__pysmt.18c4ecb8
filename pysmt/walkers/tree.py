@@ -25,9 +25,10 @@ class TreeWalker(Walker):
     """
 
     def __init__(self, env=None):
+        """TODO: Implement this function"""
         Walker.__init__(self, env)
         self.threshold_cnt = -1
-        return
+        self.functions = {}
 
 
     def walk(self, formula):
