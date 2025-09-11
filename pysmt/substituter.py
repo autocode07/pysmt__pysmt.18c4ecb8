@@ -101,20 +101,6 @@ class Substituter(walkers.DagWalker):
                                                            formula,
                                                            **kwargs)
 
-
-    def _substitute(self, formula, subs):
-        """Returns the substitution for formula, if one is defined, otherwise
-        it defaults to the identify (formula).
-
-        This is an helper function, to simplify the implementation of
-        the walk_* functions.
-        """
-
-        return subs.get(formula, formula)
-
-    def walk_and(self, formula, args, substitutions):
-        return self._substitute(self.manager.And(args), substitutions)
-
     def walk_or(self, formula, args, substitutions):
         return self._substitute(self.manager.Or(args), substitutions)
 
@@ -168,15 +154,6 @@ class Substituter(walkers.DagWalker):
         return  self._substitute(self.manager.LE(sl, sr),
                                 substitutions)
 
-    def walk_gt(self, formula, args, substitutions):
-        assert len(args) == 2
-
-        sl = args[0]
-        sr = args[1]
-
-        return self._substitute(self.manager.GT(sl, sr),
-                               substitutions)
-
     def walk_lt(self, formula, args, substitutions):
         assert len(args) == 2
 
@@ -190,13 +167,6 @@ class Substituter(walkers.DagWalker):
     def walk_plus(self, formula, args, substitutions):
         return self._substitute(self.manager.Plus(args),
                                substitutions)
-
-    def walk_times(self, formula, args, substitutions):
-        assert len(args) == 2
-        sl = args[0]
-        sr = args[1]
-
-        return self._substitute(self.manager.Times(sl, sr), substitutions)
 
     def walk_minus(self, formula, args, substitutions):
         assert len(args) == 2
@@ -212,11 +182,6 @@ class Substituter(walkers.DagWalker):
 
     def walk_forall(self, formula, args, substitutions):
         return self._substitute(self.manager.ForAll(formula.quantifier_vars(),
-                                                    args[0]),
-                                substitutions)
-
-    def walk_exists(self, formula, args, substitutions):
-        return self._substitute(self.manager.Exists(formula.quantifier_vars(),
                                                     args[0]),
                                 substitutions)
 
