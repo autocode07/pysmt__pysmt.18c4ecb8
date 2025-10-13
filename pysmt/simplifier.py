@@ -76,20 +76,6 @@ class Simplifier(walkers.DagWalker):
         return res
 
 
-    def walk_and(self, formula, args):
-        args = [x for x in args if not x.is_true()]
-        if len(args) == 0:
-            return self.manager.TRUE()
-        elif len(args) == 1:
-            return args[0]
-
-        else:
-            if any(x.is_false() for x in args):
-                return self.manager.FALSE()
-
-        return self.manager.And(args)
-
-
     def walk_or(self, formula, args):
         args = [x for x in args if not x.is_false()]
         if len(args) == 0:
@@ -221,18 +207,6 @@ class Simplifier(walkers.DagWalker):
 
 
         return  self.manager.LE(sl, sr)
-
-    def walk_gt(self, formula, args):
-        assert len(args) == 2
-
-        sl = args[0]
-        sr = args[1]
-
-        if sl.is_constant() and sr.is_constant():
-            l = sl.constant_value()
-            r = sr.constant_value()
-            return self.manager.Bool(l > r)
-        return self.manager.GT(sl, sr)
 
     def walk_lt(self, formula, args):
         assert len(args) == 2
@@ -380,10 +354,6 @@ class Simplifier(walkers.DagWalker):
                 return self.manager.Int(0)
 
         return self.manager.Minus(sl, sr)
-
-
-    def walk_function(self, formula, args):
-        return self.manager.Function(formula.function_name(), args)
 
     def walk_toreal(self, formula, args):
         assert len(args) == 1
