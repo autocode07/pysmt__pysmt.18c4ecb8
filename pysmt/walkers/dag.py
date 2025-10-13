@@ -53,11 +53,6 @@ class DagWalker(Walker):
     def _push_with_children_to_stack(self, formula, **kwargs):
         """Add children to the stack."""
         self.stack.append((True, formula))
-        for s in formula.get_sons():
-            # Add only if not memoized already
-            key = self._get_key(s, **kwargs)
-            if key not in self.memoization:
-                self.stack.append((False, s))
 
     def _compute_node_result(self, formula, **kwargs):
         """Apply function to the node and memoize the result.
