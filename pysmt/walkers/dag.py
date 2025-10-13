@@ -114,12 +114,6 @@ class DagWalker(Walker):
             self.memoization.clear()
         return res
 
-    def _get_key(self, formula, **kwargs):
-        if len(kwargs) == 0:
-            return formula
-        raise NotImplementedError("DagWalker should redefine '_get_key'" +
-                                  " when using keywords arguments")
-
 
     def _memoize_and_walk(self, formula, **kwargs):
         key = self._get_key(formula, **kwargs)
