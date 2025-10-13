@@ -708,7 +708,7 @@ class FormulaManager(object):
         are both valid, and they are converted into a tuple (a,b,c) """
 
         if len(args) == 1 and isinstance(args[0], collections.Iterable):
-            args = args[0]
+            pass
         return tuple(args)
 
     def __contains__(self, node):
